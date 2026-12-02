@@ -1,9 +1,11 @@
-Our package archeo is available via [PyPI](https://pypi.org/project/archeo/). The installation is as simple as:
+Archeo is available on [PyPI](https://pypi.org/project/archeo/) and supports Python 3.12+.
+
+## Recommended: install from PyPI
 
 === "pip"
 
     ```bash
-    pip install archeo
+    python -m pip install archeo
     ```
 
 === "uv"
@@ -12,23 +14,14 @@ Our package archeo is available via [PyPI](https://pypi.org/project/archeo/). Th
     uv add archeo
     ```
 
-archeo's functionalities are built heavily on the following dependencies:
+## Optional: install from source
 
-* [`pandas`](https://pypi.org/project/pandas/): Core data manipulation library.
-* [`pydantic`](https://pypi.org/project/pydantic/): Data validation and settings management using Python type annotations.
-* [`surfinbh`](https://pypi.org/project/surfinbh/): Surrogate final Black Hole properties for mergers of binary black holes.
-
-If you've got Python 3.12+ and `pip` installed, you should be good to go.
-We strongly recommend uv for its runtime performance.
-
-## Install from repository
-
-And if you prefer to install archeo directly from the repository:
+If you want the latest development version:
 
 === "pip"
 
     ```bash
-    pip install 'git+https://github.com/wyhwong/archeo@main'
+    python -m pip install 'git+https://github.com/wyhwong/archeo@main'
     ```
 
 === "uv"
@@ -36,3 +29,49 @@ And if you prefer to install archeo directly from the repository:
     ```bash
     uv add 'git+https://github.com/wyhwong/archeo@main'
     ```
+
+If you are developing locally, install in editable mode:
+
+```bash
+git clone https://github.com/wyhwong/archeo.git
+cd archeo/src
+python -m pip install -e .
+```
+
+## Verify the installation
+
+Run a quick import and version check:
+
+```bash
+python - <<'PY'
+import archeo
+print(archeo.__version__)
+PY
+```
+
+You can also inspect the CLI:
+
+```bash
+python -m archeo --help
+```
+
+## Core dependencies
+
+Archeo depends heavily on:
+
+- [pandas](https://pypi.org/project/pandas/) for sample manipulation and IO.
+- [pydantic](https://pypi.org/project/pydantic/) for typed data models and validation.
+- [surfinbh](https://pypi.org/project/surfinbh/) for remnant-property surrogate fits.
+
+Most users do not need to install these manually; they are pulled in automatically.
+
+## Troubleshooting
+
+- If `python -m archeo` is not found, verify you installed into the same environment you are currently using.
+- If Parquet writing fails, install `pyarrow`:
+
+  ```bash
+  python -m pip install pyarrow
+  ```
+
+- First-time simulation may be slower because surrogate models may need to be downloaded and cached.

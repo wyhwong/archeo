@@ -18,6 +18,28 @@ The most important note is that we have boosted the sampling speed dramatically.
 **With a 8-core CPU (AMD Ryzen 7 9700X), we can now generate 2M samples of aligned spin binaries within 10 minutes.**
 This is 10+x faster than in v1, where we needed hours to generate the same amount of samples.
 
+## Start Here
+
+If you are new to Archeo, this sequence works well:
+
+1. [Installation](installation.md)
+2. [Methodology](methodology.md)
+3. [Prior (Backward)](prior-backward.md)
+4. [Posterior (Backward)](posterior-backward.md)
+5. [Notebooks examples](notebooks/gw190521_quick.ipynb)
+
+If you already have prior/posterior samples and want model comparison under alternative assumptions, jump to:
+
+- [Prior (Forward)](prior-forward.md)
+- [Posterior (Forward)](posterior-forward.md)
+
+## What Archeo Provides
+
+- Preset simulation pipelines for agnostic, second-generation, and multi-generation scenarios.
+- Backward ancestral inference from PE remnant samples.
+- Forward-like reweighting and Bayes-factor estimation through importance sampling.
+- Visualization utilities for prior and posterior diagnostics.
+
 ---
 
 ## Publications
