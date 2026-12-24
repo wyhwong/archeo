@@ -16,7 +16,7 @@ classifiers = [
     "Operating System :: OS Independent"
 ]
 keywords = ["black-holes", "gravitational-waves", "black-hole-archeology"]
-version = "2.1.6"
+version = "2.1.7"
 readme = "README.md"
 requires-python = ">=3.12,<3.15"
 dependencies = [
