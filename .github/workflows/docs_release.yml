@@ -1,11 +1,14 @@
-name: mkdocs-release
+name: docs-release
 
 on:
   push:
     branches: [ main ]
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 concurrency:
   group: docs-${{ github.ref }}
@@ -20,15 +23,13 @@ jobs:
         uv-version: [ "0.10.11" ]
         os: [ "ubuntu-22.04" ]
     runs-on: ${{ matrix.os }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
-
-      - name: Configure Git Credentials
-        run: |
-          git config user.name github-actions[bot]
-          git config user.email github-actions[bot]@users.noreply.github.com
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -50,12 +51,29 @@ jobs:
             src/.venv
           key: ${{ runner.os }}-py${{ matrix.python-version }}-uv-${{ hashFiles('src/uv.lock') }}
 
-      - name: Install MkDocs dependencies
+      - name: Install Zensical dependencies
         working-directory: ./src
         run: |
-          uv sync --group mkdocs
+          uv sync --group docs
+
+      - name: Convert notebooks to Markdown
+        working-directory: ./src
+        run: |
+          uv run jupyter nbconvert --to markdown docs/notebooks/*.ipynb
+
+      - name: Build documentation
+        working-directory: ./src
+        run: |
+          uv run zensical build --clean
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: src/site
 
       - name: Deploy to GitHub Pages
-        working-directory: ./src
-        run: |
-          uv run mkdocs gh-deploy --force
+        id: deployment
+        uses: actions/deploy-pages@v4

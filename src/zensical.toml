@@ -1,0 +1,70 @@
+# Zensical configuration (migrated from mkdocs.yml after 2.1.7)
+# Docs: https://zensical.org/docs/setup/basics/
+#
+# NOTE: Jupyter notebooks are not rendered natively by Zensical. They are converted
+# to Markdown before building, see `.github/workflows/docs_release.yml`:
+#   uv run jupyter nbconvert --to markdown docs/notebooks/*.ipynb
+
+[project]
+site_name = "archeo"
+site_description = "Documentation for the Archeo project"
+site_url = "https://wyhwong.github.io/archeo/"
+repo_url = "https://github.com/wyhwong/archeo"
+repo_name = "wyhwong/archeo"
+docs_dir = "docs"
+site_dir = "site"
+
+nav = [
+  { "Home" = "index.md" },
+  { "Installation" = "installation.md" },
+  { "Methodology" = "methodology.md" },
+  { "Code Overview" = "code-overview.md" },
+  { "Getting Started - Backward Approach" = [
+    { "Prior" = "prior-backward.md" },
+    { "Posterior" = "posterior-backward.md" },
+  ] },
+  { "Getting Started - Forward Approach" = [
+    { "Prior" = "prior-forward.md" },
+    { "Posterior" = "posterior-forward.md" },
+  ] },
+  { "Example" = [
+    { "Quickstart - GW190521 BH1" = "notebooks/gw190521_quick.md" },
+    { "Advanced - GW190521 BH1 as 3rd gen BH" = "notebooks/gw190521_2g1g.md" },
+    { "Customize Simulation" = "notebooks/customize_simulation.md" },
+  ] },
+]
+
+[project.theme]
+variant = "classic"
+features = [
+  "navigation.instant",
+  "navigation.tracking",
+  "content.code.copy",
+  "content.tabs.link",
+]
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "deep blue"
+accent = "deep blue"
+toggle.icon = "material/weather-night"
+toggle.name = "To dark mode"
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "light blue"
+accent = "light blue"
+toggle.icon = "material/weather-sunny"
+toggle.name = "To light mode"
+
+[project.markdown_extensions.admonition]
+[project.markdown_extensions.md_in_html]
+[project.markdown_extensions.pymdownx.details]
+[project.markdown_extensions.pymdownx.tabbed]
+alternate_style = true
+[project.markdown_extensions.pymdownx.highlight]
+[project.markdown_extensions.pymdownx.inlinehilite]
+[project.markdown_extensions.pymdownx.superfences]
+custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]

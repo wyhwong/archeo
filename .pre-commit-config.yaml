@@ -6,7 +6,6 @@ repos:
   hooks:
   - id: check-toml
   - id: check-yaml
-    exclude: mkdocs.yml
   - id: end-of-file-fixer
     exclude: \.json$
   - id: trailing-whitespace

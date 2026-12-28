@@ -117,7 +117,7 @@ venv.bak/
 # Rope project settings
 .ropeproject
 
-# mkdocs documentation
+# Zensical documentation
 /site
 
 # mypy
@@ -136,6 +136,8 @@ posteriors
 *.json
 *.csv
 
-# mkdocs documentation
+# Zensical documentation (build output and notebooks converted by nbconvert)
 site
+src/docs/notebooks/*.md
+src/docs/notebooks/*_files/
 .DS_Store

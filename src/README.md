@@ -155,6 +155,9 @@ archeo.visualize_posterior_estimation({"GW190521": df_posterior}, output_dir="./
 
 To import archeo in your Python code, please refer to the documentation page at [https://wyhwong.github.io/archeo/](https://wyhwong.github.io/archeo/).
 
+The documentation is built with [Zensical](https://zensical.org/). To build it locally, see
+[Building the documentation](https://github.com/wyhwong/archeo#building-the-documentation) in the repository README.
+
 ## Getting Help
 
 The code is maintained by [Henry Wong](https://github.com/wyhwong) under [Juan Calderon Bustillo](https://git.ligo.org/juan.calderonbustillo)'s supervision. You can find the [list of contributors](https://github.com/wyhwong/archeo/graphs/contributors) here. Please report bugs by raising an issue on our [GitHub](https://github.com/wyhwong/archeo) repository.

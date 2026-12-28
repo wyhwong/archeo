@@ -53,10 +53,9 @@ dev = [
     "pytest-timeout>=2.4.0",
     "pytest-xdist>=3.8.0",
 ]
-mkdocs = [
-    "mkdocs>=1.6.1, <2.0.0",
-    "mkdocs-jupyter>=0.25.1",
-    "mkdocs-mermaid2-plugin>=1.2.3",
+docs = [
+    "nbconvert>=7.18.0",
+    "zensical>=0.1.8",
 ]
 
 [tool.black]

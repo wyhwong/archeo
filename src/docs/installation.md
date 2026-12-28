@@ -38,6 +38,15 @@ cd archeo/src
 python -m pip install -e .
 ```
 
+To build this documentation site locally (powered by [Zensical](https://zensical.org/)):
+
+```bash
+cd archeo/src
+uv sync --group docs
+uv run jupyter nbconvert --to markdown docs/notebooks/*.ipynb
+uv run zensical serve
+```
+
 ## Verify the installation
 
 Run a quick import and version check:

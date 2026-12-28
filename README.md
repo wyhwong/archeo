@@ -63,6 +63,28 @@ uv sync --all-groups
 uv pip install -e .
 ```
 
+### Building the documentation
+
+The documentation is built with [Zensical](https://zensical.org/) and configured in [`src/zensical.toml`](./src/zensical.toml).
+Pages live in [`src/docs`](./src/docs). Zensical cannot render Jupyter notebooks yet, so the example notebooks in
+`src/docs/notebooks` are converted to Markdown with `nbconvert` before each build (the generated files are git-ignored).
+
+```bash
+cd archeo/src
+
+# Install the documentation dependencies (zensical, nbconvert)
+uv sync --group docs
+# Convert the example notebooks to Markdown
+uv run jupyter nbconvert --to markdown docs/notebooks/*.ipynb
+# Preview locally with live reload at http://localhost:8000
+uv run zensical serve
+# Or build the static site into ./site
+uv run zensical build --clean
+```
+
+Re-run the `nbconvert` command whenever a notebook changes. Pushes to `main` build and deploy the site to GitHub Pages
+automatically via [`.github/workflows/docs_release.yml`](./.github/workflows/docs_release.yml).
+
 ---
 
 ## Usage
